@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf8ff">
+<title>Rich Life Calculator</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #faf8ff;
+  --card: #ffffff;
+  --ink: #29243b;
+  --muted: #89849a;
+  --purple: #9675ed;
+  --pink: #ff91b5;
+  --blue: #79b9f5;
+  --green: #70cba6;
+  --border: #eeeaf6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 30px 16px 50px;
+  background:
+    radial-gradient(circle at 5% 5%, #f0e9ff 0, transparent 30%),
+    radial-gradient(circle at 95% 30%, #ffeaf3 0, transparent 30%),
+    var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo {
+  display: inline-block;
+  background: #eee8ff;
+  color: #8062d5;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font: 800 clamp(32px, 7vw, 48px) 'Outfit', sans-serif;
+  letter-spacing: -1.5px;
+  margin: 0 0 10px;
+}
+
+header p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: auto;
+  max-width: 450px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 25px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 35px rgba(65, 45, 105, .055);
+}
+
+.section-title {
+  font: 700 19px 'Outfit', sans-serif;
+  margin: 0 0 5px;
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.income-input {
+  width: 100%;
+  margin-top: 17px;
+  border: 2px solid #e8ddff;
+  background: #faf7ff;
+  border-radius: 17px;
+  padding: 17px;
+  font: 700 29px 'Outfit', sans-serif;
+  color: var(--ink);
+  outline: none;
+  transition: .2s;
+}
+
+.income-input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 4px #9675ed20;
+}
+
+.currency-note {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.category {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.category:last-child { border-bottom: none; }
+
+.category-info {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.emoji {
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.fixed .emoji { background: #f0eaff; }
+.invest .emoji { background: #e8f4ff; }
+.savings .emoji { background: #e6f8ef; }
+.fun .emoji { background: #fff0f5; }
+
+.category h3 {
+  font: 700 16px 'Outfit', sans-serif;
+  margin: 2px 0 4px;
+}
+
+.category .description {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.amount {
+  width: 145px;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  background: #faf9fc;
+  padding: 11px 8px;
+  border-radius: 12px;
+  font: 700 17px 'Outfit', sans-serif;
+  text-align: right;
+  color: var(--ink);
+  outline: none;
+}
+
+.amount-label {
+  display: block;
+  text-align: right;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.slider-area {
+  grid-column: 1 / -1;
+  padding: 0 2px;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+}
+
+.slider-header span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.percentage {
+  background: #f1ecff;
+  color: #795bc6;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 6px 11px;
+  border-radius: 9px;
+}
+
+input[type=range] {
+  width: 100%;
+  height: 7px;
+  appearance: none;
+  border-radius: 10px;
+  background: #eeeaf6;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--purple);
+  border: 3px solid white;
+  box-shadow: 0 2px 8px #0002;
+}
+
+input[type=range]::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--purple);
+  border: 3px solid white;
+  box-shadow: 0 2px 8px #0002;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.summary {
+  background: #29243b;
+  color: white;
+  border-radius: 23px;
+  padding: 24px;
+  margin-top: 18px;
+}
+
+.summary h2 {
+  font: 700 21px 'Outfit', sans-serif;
+  margin: 0 0 5px;
+}
+
+.summary .hint { color: #c4bfd4; }
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 23px;
+  font-size: 13px;
+}
+
+.total-row strong {
+  font: 700 19px 'Outfit', sans-serif;
+}
+
+.bar {
+  height: 15px;
+  background: #ffffff20;
+  border-radius: 20px;
+  display: flex;
+  overflow: hidden;
+  margin: 17px 0;
+}
+
+.segment { transition: width .2s ease; }
+.seg-fixed { background: #b49aff; }
+.seg-invest { background: #80c4ff; }
+.seg-save { background: #7de0b0; }
+.seg-fun { background: #ff94b9; }
+
+.legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.legend-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: #e3dfec;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.remaining {
+  border-top: 1px solid #ffffff25;
+  padding-top: 17px;
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.remaining strong {
+  font: 700 21px 'Outfit', sans-serif;
+}
+
+.status {
+  margin-top: 15px;
+  padding: 12px;
+  background: #ffffff12;
+  border-radius: 12px;
+  color: #e3dfec;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.reset {
+  display: block;
+  width: 100%;
+  margin-top: 17px;
+  padding: 12px;
+  background: #ffffff15;
+  border: 1px solid #ffffff30;
+  border-radius: 12px;
+  color: white;
+  font: 600 13px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.reset:hover { background: #ffffff25; }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 25px;
+}
+
+@media(max-width: 480px) {
+  body { padding: 22px 12px 35px; }
+  .card { padding: 19px; }
+  .category { gap: 8px; }
+  .amount { width: 125px; font-size: 15px; }
+  .emoji { width: 37px; height: 37px; font-size: 18px; }
+  .category h3 { font-size: 14px; }
+  .category .description { font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">YOUR MONEY, YOUR RULES ✦</div>
+  <h1>Build Your Rich Life.</h1>
+  <p>A little less money stress. A little more living.
+  Give every euro a purpose.</p>
+</header>
+
+<section class="card">
+  <h2 class="section-title">Let's start with your income</h2>
+  <p class="hint">Enter your monthly take-home income (after tax).</p>
+
+  <input
+    type="text"
+    id="income"
+    class="income-input"
+    inputmode="decimal"
+    autocomplete="off"
+    value="3200"
+    aria-label="Monthly take-home income"
+    placeholder="e.g. 3,200.00"
+  >
+
+  <div class="currency-note">
+    <span>Monthly net income</span>
+    <span>EUR (€)</span>
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="section-title">Your conscious spending plan</h2>
+  <p class="hint">Adjust the percentages using the sliders.
+  Amounts update automatically.</p>
+
+  <div id="categories">
+
+    <div class="category fixed">
+      <div class="category-info">
+        <div class="emoji">🏠</div>
+        <div>
+          <h3>Fixed Costs</h3>
+          <div class="description">Rent, bills, groceries, debt, utilities.</div>
+        </div>
+      </div>
+
+      <div>
+        <span class="amount-label">Monthly allocation</span>
+        <input class="amount" id="amount-fixed" readonly value="€1,760.00">
+      </div>
+
+      <div class="slider-area">
+        <div class="slider-header">
+          <span>Suggested: 50–60%</span>
+          <span class="percentage" id="pct-fixed">55%</span>
+        </div>
+        <input type="range" id="slider-fixed"
+          min="50" max="60" step="0.5" value="55"
+          aria-label="Fixed costs percentage">
+        <div class="range-labels"><span>50%</span><span>60%</span></div>
+      </div>
+    </div>
+
+    <div class="category invest">
+      <div class="category-info">
+        <div class="emoji">📈</div>
+        <div>
+          <h3>Investments</h3>
+          <div class="description">Retirement, stocks, long-term wealth.</div>
+        </div>
+      </div>
+
+      <div>
+        <span class="amount-label">Monthly allocation</span>
+        <input class="amount" id="amount-invest" readonly value="€320.00">
+      </div>
+
+      <div class="slider-area">
+        <div class="slider-header">
+          <span>Suggested: 5–10% (10% target)</span>
+          <span class="percentage" id="pct-invest">10%</span>
+        </div>
+        <input type="range" id="slider-invest"
+          min="5" max="10" step="0.5" value="10"
+          aria-label="Investments percentage">
+        <div class="range-labels"><span>5%</span><span>10%</span></div>
+      </div>
+    </div>
+
+    <div class="category savings">
+      <div class="category-info">
+        <div class="emoji">🐷</div>
+        <div>
+          <h3>Savings Goals</h3>
+          <div class="description">Emergency fund, holidays, future goals.</div>
+        </div>
+      </div>
+
+      <div>
+        <span class="amount-label">Monthly allocation</span>
+        <input class="amount" id="amount-savings" readonly value="€240.00">
+      </div>
+
+      <div class="slider-area">
+        <div class="slider-header">
+          <span>Suggested: 5–10%</span>
+          <span class="percentage" id="pct-savings">7.5%</span>
+        </div>
+        <input type="range" id="slider-savings"
+          min="5" max="10" step="0.5" value="7.5"
+          aria-label="Savings percentage">
+        <div class="range-labels"><span>5%</span><span>10%</span></div>
+      </div>
+    </div>
+
+    <div class="category fun">
+      <div class="category-info">
+        <div class="emoji">🧋</div>
+        <div>
+          <h3>Guilt-Free Spending</h3>
+          <div class="description">Dining, shopping, hobbies, experiences.</div>
+        </div>
+      </div>
+
+      <div>
+        <span class="amount-label">Monthly allocation</span>
+        <input class="amount" id="amount-fun" readonly value="€880.00">
+      </div>
+
+      <div class="slider-area">
+        <div class="slider-header">
+          <span>Suggested: 20–35%</span>
+          <span class="percentage" id="pct-fun">27.5%</span>
+        </div>
+        <input type="range" id="slider-fun"
+          min="20" max="35" step="0.5" value="27.5"
+          aria-label="Guilt-free spending percentage">
+        <div class="range-labels"><span>20%</span><span>35%</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="summary">
+  <h2>Your Rich Life Snapshot ✨</h2>
+  <p class="hint">Here's where your monthly income goes.</p>
+
+  <div class="total-row">
+    <span>Monthly income</span>
+    <strong id="summary-income">€3,200.00</strong>
+  </div>
+
+  <div class="bar">
+    <div class="segment seg-fixed" id="bar-fixed" style="width:55%"></div>
+    <div class="segment seg-invest" id="bar-invest" style="width:10%"></div>
+    <div class="segment seg-save" id="bar-savings" style="width:7.5%"></div>
+    <div class="segment seg-fun" id="bar-fun" style="width:27.5%"></div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <span class="dot" style="background:#b49aff"></span>
+      Fixed costs
+    </div>
+    <div class="legend-item">
+      <span class="dot" style="background:#80c4ff"></span>
+      Investments
+    </div>
+    <div class="legend-item">
+      <span class="dot" style="background:#7de0b0"></span>
+      Savings
+    </div>
+    <div class="legend-item">
+      <span class="dot" style="background:#ff94b9"></span>
+      Guilt-free spending
+    </div>
+  </div>
+
+  <div class="remaining">
+    <div>
+      <span class="hint">Unallocated income</span><br>
+      <strong id="remaining">€0.00</strong>
+    </div>
+    <div style="text-align:right">
+      <span class="hint">Total allocated</span><br>
+      <strong id="allocated">100%</strong>
+    </div>
+  </div>
+
+  <div class="status" id="status" aria-live="polite">
+    Perfect! Your plan allocates 100% of your income.
+  </div>
+
+  <button class="reset" id="reset">↺ Reset recommended percentages</button>
+</section>
+
+<footer>
+  Inspired by Ramit Sethi's Conscious Spending Plan.<br>
+  Suggested percentages are flexible guidelines, not financial rules.<br>
+  This calculator is an educational planning tool.
+</footer>
+
+</div>
+
+<script>
+const defaults = {
+  fixed: 55,
+  invest: 10,
+  savings: 7.5,
+  fun: 27.5
+};
+
+const keys = Object.keys(defaults);
+
+const incomeInput = document.getElementById('income');
+
+const euro = new Intl.NumberFormat('en-IE', {
+  style: 'currency',
+  currency: 'EUR',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+
+// Supports:
+// 1,234.56
+// 1.234,56
+// 1234,56
+// 1234.56
+// 1234
+
+function parseAmount(value) {
+  let s = value.trim().replace(/[\s€]/g, '');
+
+  if (!s) return 0;
+
+  const comma = s.lastIndexOf(',');
+  const period = s.lastIndexOf('.');
+
+  if (comma !== -1 && period !== -1) {
+    // The last separator is treated as decimal separator.
+    const decimal = Math.max(comma, period);
+    s = s.substring(0, decimal).replace(/[,.]/g, '')
+      + '.' + s.substring(decimal + 1);
+  } else if (comma !== -1 || period !== -1) {
+    const separator = comma !== -1 ? ',' : '.';
+    const parts = s.split(separator);
+
+    if (parts.length > 2) {
+      const decimalPart = parts.pop();
+      s = parts.join('') + '.' + decimalPart;
+    } else {
+      const decimalDigits = parts[1].length;
+
+      if (decimalDigits === 1 || decimalDigits === 2) {
+        s = parts[0] + '.' + parts[1];
+      } else {
+        s = parts.join('');
+      }
+    }
+  }
+
+  const number = Number(s);
+
+  return Number.isFinite(number) && number >= 0
+    ? number
+    : 0;
+}
+
+function getIncome() {
+  return parseAmount(incomeInput.value);
+}
+
+function getPercentage(key) {
+  return Number(document.getElementById('slider-' + key).value);
+}
+
+function update() {
+  const income = getIncome();
+
+  let totalPercentage = 0;
+
+  keys.forEach(key => {
+    const percentage = getPercentage(key);
+    const amount = income * percentage / 100;
+
+    totalPercentage += percentage;
+
+    document.getElementById('pct-' + key).textContent =
+      percentage + '%';
+
+    document.getElementById('amount-' + key).value =
+      euro.format(amount);
+
+    document.getElementById('bar-' + key).style.width =
+      percentage + '%';
+  });
+
+  const remainingPercentage = 100 - totalPercentage;
+  const remainingAmount = income * remainingPercentage / 100;
+
+  document.getElementById('summary-income').textContent =
+    euro.format(income);
+
+  document.getElementById('remaining').textContent =
+    euro.format(remainingAmount);
+
+  document.getElementById('allocated').textContent =
+    totalPercentage.toFixed(1).replace(/\.0$/, '') + '%';
+
+  const status = document.getElementById('status');
+
+  if (Math.abs(remainingPercentage) < 0.001) {
+    status.textContent =
+      'Perfect! Your plan allocates 100% of your income. Every euro has a purpose.';
+  } else if (remainingPercentage > 0) {
+    status.textContent =
+      'You have ' + euro.format(remainingAmount) +
+      ' left unallocated. Give it a purpose or keep it as a buffer.';
+  } else {
+    status.textContent =
+      'Your plan exceeds your income by ' +
+      euro.format(Math.abs(remainingAmount)) +
+      '. Adjust your percentages to bring the total down to 100%.';
+  }
+
+  if (income === 0) {
+    status.textContent =
+      'Enter your monthly take-home income to start your plan.';
+  }
+}
+
+// Income input
+incomeInput.addEventListener('input', update);
+
+// Percentage sliders
+keys.forEach(key => {
+  document.getElementById('slider-' + key)
+    .addEventListener('input', update);
+});
+
+// Reset
+document.getElementById('reset').addEventListener('click', () => {
+  keys.forEach(key => {
+    document.getElementById('slider-' + key).value =
+      defaults[key];
+  });
+
+  update();
+});
+
+// Initial calculation
+update();
+</script>
+</body>
+</html>
